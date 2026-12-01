@@ -8,7 +8,22 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <style>
   .autocomplete-container {
-    width: 300px;
+    width: 400px;
+  }
+  /* "AI Mode": ask the SCGE AI Assistant, starting with the text in the search box */
+  #aiModeBtn {
+    white-space: nowrap;
+    border-radius: 0 999px 999px 0;
+    background: #eef3fb;
+    color: #1a4f9c;
+    font-weight: 500;
+    border-left: 1px solid #d6e0ef;
+  }
+  #aiModeBtn:hover {
+    background: #dde8f8;
+  }
+  #aiModeBtn i {
+    margin-right: 4px;
   }
 </style>
 <div class="autocomplete-container">
@@ -18,7 +33,15 @@
     <input class="form-control form-control-sm form-container-sm amber-border" id="commonSearchTerm" name="searchTerm" type="text" placeholder="Search SCGE Platform.." aria-label="Search" required maxlength="100">
     <div class="input-group-append">
             <button class="input-group-text  lighten-3 btn btn-light btn-sm" id="basic-text1" type="submit"><i class="fas fa-search text-grey" aria-hidden="true"></i></button>
+            <button class="input-group-text btn btn-sm" id="aiModeBtn" type="button" title="Ask the SCGE AI Assistant"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>AI Mode</button>
     </div>
   </div>
 </form>
 </div>
+<script>
+  // Open the AI Assistant; text in the search box becomes its first question
+  document.getElementById('aiModeBtn').addEventListener('click', function () {
+    var question = document.getElementById('commonSearchTerm').value.trim();
+    window.open('/assistant/chat' + (question ? '?q=' + encodeURIComponent(question) : ''), '_blank');
+  });
+</script>
