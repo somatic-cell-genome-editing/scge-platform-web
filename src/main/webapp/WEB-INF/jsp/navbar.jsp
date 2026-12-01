@@ -94,7 +94,7 @@
                     <li class="nav-item">
 
                         <a class="nav-link" href="/platform/data/ind/forms"  role="button"  aria-haspopup="true" aria-expanded="false">
-                            General IND Guidance
+                            IND Guidance
                         </a>
 
                     </li>
