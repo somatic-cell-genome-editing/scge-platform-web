@@ -33,6 +33,8 @@
             <ul class="navbar-nav mr-auto" >
                 <%--        <li class="nav-item collapse-social-icons-dropdown"><a class="nav-link" href=""><i class="fab fa-facebook"></i></a></li>--%>
                 <%--        <li class="nav-item collapse-social-icons-dropdown"><a class="nav-link" href=""><i class="fab fa-instagram"></i></a></li>--%>
+                <%-- Home link (the main menu has no Home item; the logo also links home) --%>
+                <li class="nav-item text-nowrap navbar-top-home"><a class="nav-link" href="/platform/home" title="SCGE Platform home page"><i class="fa-solid fa-house" aria-hidden="true"></i>Platform Home</a></li>
                 <li class="nav-item collapse-social-icons-dropdown"><a class="nav-link" href="https://twitter.com/somaticediting" target="_blank" title="Twitter"><i class="fa-brands fa-x-twitter"></i></a></li>
                 <li class="nav-item collapse-social-icons-dropdown"><a class="nav-link" href="https://www.linkedin.com/company/somatic-cell-genome-editing-consortium/about/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
                 <li class="nav-item collapse-social-icons-dropdown"><a class="nav-link" href="https://www.youtube.com/channel/UCnMSf_YZdv1gIuqPmB6vrYw" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a></li>

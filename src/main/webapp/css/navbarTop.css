@@ -17,6 +17,17 @@
     transform: translateY(-1px);
 }
 
+/* Platform Home link, left of the social icons */
+.navbar-top .navbar-top-home {
+    margin-right: 8px;
+    padding-right: 8px;
+    border-right: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.navbar-top .navbar-top-home .fa-house {
+    margin-right: 6px;
+}
+
 /* Social Media Icons in Top Navbar - No Background */
 .navbar-top .collapse-social-icons-dropdown {
     padding: 0 5px;
