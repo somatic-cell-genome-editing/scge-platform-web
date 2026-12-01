@@ -16,7 +16,7 @@
             <!-- Navbar Links (Right) -->
             <div class="collapse navbar-collapse justify-content-end" id="navbarNav" style="padding-right: 1%" >
                 <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link" href="/platform/home">Home</a></li>
+                    <%-- Home is the SCGE Platform logo, which leaves room for a wider search box --%>
 
                     <!-- Projects Dropdown -->
                     <li class="nav-item dropdown">
@@ -54,7 +54,7 @@
                     <!-- Gene Therapy Trial Browser Dropdown -->
                     <li class="nav-item dropdown hover-dropdown">
                         <a class="nav-link dropdown-toggle" href="/platform/data/search/ClinicalTrial" id="trialsDropdown" role="button" aria-haspopup="true" aria-expanded="false">
-                            Gene Therapy Trial Browser
+                            Gene Therapy<br>Trial Browser
                         </a>
                         <div class="dropdown-menu" aria-labelledby="trialsDropdown">
                             <a class="dropdown-item" href="/platform/data/search/ClinicalTrial">All Trials</a>
