@@ -59,6 +59,7 @@
 <%@include file="navbar.jsp"%>
 
 <%@include file="cookieNotice.jsp"%>
+<%@include file="welcomeSurvey.jsp"%>
 
 <!-- Site Outage Message Banner -->
 <%--<%@include file="outage.jsp"%>--%>
