@@ -1,5 +1,6 @@
 package edu.mcw.scge.controller;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.env.Environment;
@@ -23,7 +24,7 @@ import java.util.logging.Logger;
 /**
  * Saves answers to the welcome popup (welcomeSurvey.jsp), which asks first-time visitors who they
  * are because our funders ask who uses the SCGE Platform. Each answer is appended to a CSV file:
- * date/time, answer, optional description for "Other". No personal information is stored.
+ * date/time, the visitor's IP address, answer, optional description for "Other".
  * The file is /data/scge/poll/visitor-types.csv, or scge.visitor-types-file in
  * application.properties. Tomcat must be able to write to /data/scge/poll.
  */
@@ -44,7 +45,7 @@ public class VisitorTypeController {
     @PostMapping
     public ResponseEntity<Void> record(@RequestParam("answer") String answer,
                                        @RequestParam(value = "other", required = false) String other,
-                                       HttpSession session) {
+                                       HttpServletRequest request, HttpSession session) {
         if (!ANSWERS.contains(answer)) {
             return ResponseEntity.badRequest().build();
         }
@@ -54,7 +55,7 @@ public class VisitorTypeController {
         session.setAttribute(RECORDED, Boolean.TRUE);
 
         String description = "other".equals(answer) && other != null ? other : "";
-        String line = String.join(",", LocalDateTime.now().format(TIME), answer, csv(description)) + "\n";
+        String line = String.join(",", LocalDateTime.now().format(TIME), clientIp(request), answer, csv(description)) + "\n";
         try {
             append(file(), line);
         } catch (IOException e) {
@@ -74,10 +75,31 @@ public class VisitorTypeController {
             Files.createDirectories(file.getParent());
         }
         if (!Files.exists(file)) {
-            Files.writeString(file, "date_time,answer,other_description\n", StandardCharsets.UTF_8,
+            Files.writeString(file, "date_time,ip_address,answer,other_description\n", StandardCharsets.UTF_8,
                     StandardOpenOption.CREATE, StandardOpenOption.APPEND);
         }
         Files.writeString(file, line, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+    }
+
+    /**
+     * The visitor's IP address. Apache forwards requests to Tomcat, so use the first address in
+     * X-Forwarded-For when it holds a valid IPv4 or IPv6 address.
+     */
+    private static String clientIp(HttpServletRequest request) {
+        String forwarded = request.getHeader("X-Forwarded-For");
+        if (forwarded != null) {
+            String first = forwarded.split(",")[0].trim();
+            if (isIpAddress(first)) {
+                return first;
+            }
+        }
+        String remote = request.getRemoteAddr();
+        return isIpAddress(remote) ? remote : "";
+    }
+
+    private static boolean isIpAddress(String value) {
+        return value != null && value.length() <= 45
+                && (value.matches("\\d{1,3}(\\.\\d{1,3}){3}") || value.matches("[0-9A-Fa-f:.]*:[0-9A-Fa-f:.]*"));
     }
 
     /**
