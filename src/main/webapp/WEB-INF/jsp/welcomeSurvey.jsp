@@ -3,7 +3,7 @@
   Patient/Caregiver or Other) because our funders ask who uses the SCGE Platform.
   The answer is sent to Google Analytics (googleAnalytics.jsp) as an event:
     welcome_researcher, welcome_clinician, welcome_patient_caregiver, welcome_other
-    (with the optional text as the "other_text" parameter), or welcome_skipped.
+    (with the optional text as the "other_text" parameter), or welcome_skipped when closed.
   A cookie (scge_visitor_type, one year) keeps the popup from showing again.
 --%>
 <style>
@@ -114,22 +114,6 @@
     font-weight: 500;
     cursor: pointer;
   }
-  #scgeWelcome .welcome-skip {
-    display: inline-block;
-    margin-top: 16px;
-    border: none;
-    background: none;
-    color: #6b7684;
-    font-size: 0.85rem;
-    text-decoration: underline;
-    cursor: pointer;
-  }
-  #scgeWelcome .welcome-thanks {
-    display: none;
-    color: #0b2e59;
-    font-size: 1rem;
-    margin: 12px 0 4px;
-  }
   @media (max-width: 420px) {
     #scgeWelcome .welcome-choices {
       grid-template-columns: 1fr;
@@ -165,9 +149,7 @@
                placeholder="Tell us more (optional)" aria-label="Describe yourself (optional)">
         <button type="button" data-welcome-submit-other>Submit</button>
       </div>
-      <button type="button" class="welcome-skip" data-welcome-skip>Skip for now</button>
     </div>
-    <p class="welcome-thanks" aria-live="polite">Thank you! Enjoy exploring the SCGE Platform.</p>
   </div>
 </div>
 
@@ -203,13 +185,7 @@
     function finish(answer, otherText) {
       remember(answer);
       record(answer, otherText);
-      if (answer === 'skipped') {
-        close();
-        return;
-      }
-      popup.querySelector('.welcome-question').style.display = 'none';
-      popup.querySelector('.welcome-thanks').style.display = 'block';
-      setTimeout(close, 1500);
+      close();
     }
 
     function onKey(e) {
