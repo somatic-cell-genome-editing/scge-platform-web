@@ -184,12 +184,45 @@
     display: block;
 }
 
+/* Click the diagram to see it full size (heroImageViewer in home.jsp) */
 .hero-image-wrapper:hover img {
-    transform: scale(1.5);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-    position: relative;
-    z-index: 1000;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.hero-image-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(11, 46, 89, 0.75);
+    cursor: zoom-out;
+}
+
+.hero-image-viewer.open {
+    display: flex;
+}
+
+.hero-image-viewer img {
+    max-width: 100%;
+    max-height: 100%;
     border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.hero-image-viewer-close {
+    position: absolute;
+    top: 14px;
+    right: 22px;
+    border: none;
+    background: none;
+    color: #fff;
+    font-size: 2.2rem;
+    line-height: 1;
+    cursor: pointer;
 }
 
 .sidebar-section {

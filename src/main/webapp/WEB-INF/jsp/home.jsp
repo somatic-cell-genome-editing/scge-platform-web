@@ -20,10 +20,29 @@
         <div class="col-md-8">
             <div class="hero-section">
                 <div align="center">
-                    <div class="hero-image-wrapper">
+                    <div class="hero-image-wrapper" role="button" tabindex="0" title="Click to enlarge" aria-label="Enlarge the SCGE Platform diagram">
                         <%--            <img class="img-fluid" src="/platform/images/platform-overview.png" />--%>
-                        <img class="img-fluid" src="/platform/common/images/Platform_Home_Page_V2.png" width="100%"/>
+                        <img class="img-fluid" src="/platform/common/images/Platform_Home_Page_V2.png" width="100%" alt="SCGE Platform overview diagram"/>
                     </div>
+                    <%-- Full-size view of the diagram, opened by clicking it --%>
+                    <div class="hero-image-viewer" id="heroImageViewer" role="dialog" aria-modal="true" aria-label="SCGE Platform diagram">
+                        <button type="button" class="hero-image-viewer-close" aria-label="Close">&times;</button>
+                        <img src="/platform/common/images/Platform_Home_Page_V2.png" alt="SCGE Platform overview diagram"/>
+                    </div>
+                    <script>
+                        (function () {
+                            var wrapper = document.querySelector('.hero-image-wrapper');
+                            var viewer = document.getElementById('heroImageViewer');
+                            function open() { viewer.classList.add('open'); document.addEventListener('keydown', onKey); }
+                            function close() { viewer.classList.remove('open'); document.removeEventListener('keydown', onKey); wrapper.focus(); }
+                            function onKey(e) { if (e.key === 'Escape') { close(); } }
+                            wrapper.addEventListener('click', open);
+                            wrapper.addEventListener('keydown', function (e) {
+                                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+                            });
+                            viewer.addEventListener('click', close);
+                        })();
+                    </script>
                 </div>
             </div>
 
