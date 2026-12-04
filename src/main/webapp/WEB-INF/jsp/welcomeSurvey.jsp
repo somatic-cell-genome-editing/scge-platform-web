@@ -4,6 +4,7 @@
   The answer is sent to Google Analytics (googleAnalytics.jsp) as an event:
     welcome_researcher, welcome_clinician, welcome_patient_caregiver, welcome_other
     (with the optional text as the "other_text" parameter), or welcome_skipped when closed.
+  It is also saved on the server by VisitorTypeController (a CSV file, one line per answer).
   A cookie (scge_visitor_type, one year) keeps the popup from showing again.
 --%>
 <style>
@@ -168,6 +169,13 @@
     }
 
     function record(answer, otherText) {
+      // Server copy (CSV file); sendBeacon still delivers it while the page is closing
+      var data = new URLSearchParams({answer: answer, other: otherText || ''});
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('/platform/public/visitor-type', data);
+      } else {
+        fetch('/platform/public/visitor-type', {method: 'POST', body: data, keepalive: true});
+      }
       if (typeof gtag === 'function') {
         var params = {visitor_type: answer};
         if (otherText) {
