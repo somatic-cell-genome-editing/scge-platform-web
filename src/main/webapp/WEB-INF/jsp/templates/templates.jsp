@@ -107,7 +107,7 @@
         </div>
         <div class="card-body">
             <ul>
-            <li><a href="https://www.fda.gov/media/179700/download" target="_blank">eCTD v4.0 Technical Conformance Guide (FDA) </a>- Content current as of  March 2025</li>
+            <li><a href="https://www.fda.gov/media/179700/download" target="_blank">eCTD v4.0 Technical Conformance Guide (FDA) </a>- Content current as of  June 2026</li>
             <li><a href="https://www.fda.gov/drugs/electronic-regulatory-submission-and-review/submit-using-ectd#review" target="_blank">Submit Using eCTD (FDA)</a></li>
                 <li><a href="https://www.fda.gov/vaccines-blood-biologics/cellular-gene-therapy-products/otp-pre-ind-meetings" target="_blank">OTP Pre-IND Meetings (FDA)</a></li>
             <li><a href="https://www.fda.gov/vaccines-blood-biologics/cellular-gene-therapy-products/otp-interact-meeting" target="_blank">OTP INTERACT Meeting (FDA)</a></li>
